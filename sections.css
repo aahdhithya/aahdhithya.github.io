@@ -17,8 +17,8 @@
 .filters {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
-    margin: 20px 0 28px;
+    gap: 12px;
+    margin: 28px 0 36px;
 }
 
 .filters button {
@@ -39,8 +39,8 @@
 
 .works {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 24px;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 36px;
 }
 
 .work[hidden] {
@@ -49,20 +49,12 @@
 
 .shot {
     position: relative;
-    height: 260px;
+    height: 290px;
     display: grid;
     place-items: center;
     overflow: hidden;
-    border: 8px solid white;
-    border-radius: 18px;
-    background: linear-gradient(#8ccbf5, #e8f4fb 65%, #9fbf6a);
-    box-shadow: 0 10px 30px rgba(22, 50, 79, .15);
-    margin-bottom: 14px;
-    transition: translate .25s;
-}
-
-.work:hover .shot {
-    translate: 0 -8px;
+    border-radius: 14px;
+    background: url(images/work-bg.png) center / cover;
 }
 
 .phone {
@@ -187,12 +179,6 @@
     rotate: 4deg;
 }
 
-.about-me {
-    float: right;
-    height: 130px;
-    image-rendering: pixelated;
-}
-
 .about small {
     color: #2F80D0;
 }
@@ -292,80 +278,10 @@ footer {
     justify-content: space-between;
     gap: 8px;
     width: 100%;
-    max-width: 980px;
+    max-width: 1312px;
     margin-top: auto;
-    padding: 12px 24px;
-    font-size: 13px;
-}
-
-/* hire page */
-.hire-page {
-    min-height: 100vh;
-    display: grid;
-    place-items: center;
-    padding: 24px;
-    text-align: center;
-    color: #16324F;
-    background: linear-gradient(#8ccbf5, #EAF4FB);
-}
-
-.hire-page main {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 20px;
-    max-width: 560px;
-    padding: 44px 32px;
-    border-radius: 28px;
-    background: rgba(255, 255, 255, .75);
-}
-
-.hire-page a {
-    color: #16324F;
-}
-
-.status {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font: 500 15px 'Pixelify Sans', monospace;
-}
-
-.actions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px;
-}
-
-.hire-page .btn {
-    padding: 12px 22px;
-    border: 1px solid #16324F;
-    border-radius: 999px;
-    text-decoration: none;
-    font-weight: 600;
-}
-
-.hire-page .btn.main {
-    background: #16324F;
-    color: white;
-}
-
-.hire-page .dot {
-    width: 8px;
-    height: 8px;
-    background: #2ee66b;
-    animation: pulse 1.5s infinite;
-}
-
-@keyframes pulse {
-    from {
-        box-shadow: 0 0 0 0 rgba(46, 230, 107, .8);
-    }
-
-    to {
-        box-shadow: 0 0 0 10px rgba(46, 230, 107, 0);
-    }
+    padding: 9px 28px;
+    font: 13px 'IBM Plex Mono', monospace;
 }
 
 /* phones (new sections) */
@@ -435,20 +351,10 @@ footer {
     font-size: clamp(48px, 5.3vw, 76px);
 }
 
-.filters {
-    gap: 12px;
-    margin: 28px 0 36px;
-}
-
 .filters button {
     padding: 8px 18px;
     font-size: 15px;
     border-color: #2F80D0;
-}
-
-.works {
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 36px;
 }
 
 .frame {
@@ -462,19 +368,6 @@ footer {
 
 .work:hover .frame {
     translate: 0 -8px;
-}
-
-.work:hover .shot {
-    translate: none;
-}
-
-.shot {
-    height: 290px;
-    margin: 0;
-    border: 0;
-    border-radius: 14px;
-    box-shadow: none;
-    background: url(images/work-bg.png) center / cover;
 }
 
 .mockup {
@@ -541,17 +434,6 @@ footer {
 /* about now comes first */
 .about {
     background: linear-gradient(#bfe0f8, #EAF4FB);
-}
-
-.stop3 {
-    background: #EAF4FB;
-}
-
-/* footer */
-footer {
-    max-width: 1312px;
-    padding: 9px 28px;
-    font: 13px 'IBM Plex Mono', monospace;
 }
 
 @media (max-width: 600px) {

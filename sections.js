@@ -29,3 +29,18 @@ copy.addEventListener('click', async () => {
   }
   setTimeout(() => (copy.textContent = 'Copy'), 2000);
 });
+
+// highlight the nav link for the section on screen
+const navLinks = document.querySelectorAll('nav .links a:not(.hire)');
+const spots = ['about', 'work', 'contact'].map((id) => document.getElementById(id));
+
+function spy() {
+  let current = '';
+  spots.forEach((s) => {
+    if (s.getBoundingClientRect().top <= window.innerHeight * 0.4) current = s.id;
+  });
+  navLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === `#${current}`));
+}
+
+window.addEventListener('scroll', spy);
+spy();
