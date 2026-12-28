@@ -1,0 +1,826 @@
+:root {
+    --pill-w: 360px;
+    --pill-h: 40px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Instrument Sans', sans-serif;
+}
+
+::selection {
+    background: #FF9EC0;
+    color: white;
+}
+
+/* ---------- glass (nav + pill, same size) ---------- */
+nav,
+.pill {
+    width: var(--pill-w);
+    height: var(--pill-h);
+    border-radius: 999px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, .18), rgba(255, 255, 255, 0) 45%, rgba(255, 255, 255, .08));
+    backdrop-filter: blur(3px) saturate(120%);
+    -webkit-backdrop-filter: blur(3px) saturate(120%);
+    border: 1px solid rgba(255, 255, 255, .35);
+    box-shadow:
+        inset 1px 1px 0 rgba(255, 255, 255, .7),
+        inset -1px -1px 0 rgba(255, 255, 255, .3),
+        inset 0 0 14px rgba(255, 255, 255, .2),
+        0 8px 24px rgba(10, 40, 80, .2);
+}
+
+/* lighter version on the pale section */
+nav.dark {
+    background: rgba(255, 255, 255, .3);
+    border-color: white;
+}
+
+/* ---------- nav ---------- */
+nav {
+    position: fixed;
+    top: 20px;
+    right: 5%;
+    z-index: 100;
+    padding: 0 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: width 1.3s cubic-bezier(.65, 0, .35, 1), top 1.3s, padding 1.3s;
+}
+
+nav.scrolled {
+    top: 12px;
+    width: 90%;
+    padding: 0 6px 0 24px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+}
+
+nav .links {
+    display: flex;
+    flex: 1 1 0;
+    align-items: center;
+    justify-content: space-between;
+    transition: flex 1.3s;
+}
+
+nav.scrolled .links {
+    flex: 0 0 360px;
+    margin-left: auto;
+}
+
+nav .links a {
+    position: relative;
+    height: 30px;
+    line-height: 30px;
+    padding: 0 16px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: .25s;
+}
+
+nav .links a:hover {
+    background: rgba(255, 255, 255, .9);
+    color: #16324F;
+    box-shadow: 0 4px 14px rgba(255, 170, 200, .7);
+}
+
+nav .links a::after {
+    content: "✿";
+    position: absolute;
+    top: -8px;
+    right: -2px;
+    line-height: 1;
+    color: #FF9EC0;
+    opacity: 0;
+    transform: scale(0) rotate(-90deg);
+    transition: .3s;
+}
+
+nav .links a:hover::after {
+    opacity: 1;
+    transform: none;
+}
+
+nav .logo {
+    max-width: 0;
+    opacity: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    font: italic 24px 'Instrument Serif', serif;
+    transition: max-width 1.3s, opacity 1s;
+}
+
+nav.scrolled .logo {
+    max-width: 200px;
+    opacity: 1;
+}
+
+.logo span {
+    margin-left: 2px;
+    font-size: 36px;
+    line-height: 0;
+    color: #FF9EC0;
+}
+
+nav.dark a {
+    color: #16324F;
+}
+
+/* ---------- scroll up into the sky ---------- */
+.world {
+    height: 300vh;
+}
+
+.stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.camera {
+    position: relative;
+    height: 100%;
+    will-change: transform;
+}
+
+.stop1,
+.stop2 {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.stop1 {
+    top: 0;
+}
+
+.stop2 {
+    top: -100%;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(#1c5fb8, #2B7FD9);
+}
+
+.stop2::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #bfe0f8;
+    opacity: var(--light, 0);
+}
+
+.stop2 p {
+    position: relative;
+    z-index: 2;
+    max-width: 14em;
+    padding: 0 24px;
+    text-align: center;
+    line-height: 1.15;
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(28px, 4vw, 56px);
+    color: color-mix(in srgb, #16324F calc(var(--light, 0) * 100%), white);
+}
+
+.c4 {
+    width: 24%;
+    top: 14%;
+    left: 4%;
+}
+
+.c5 {
+    width: 30%;
+    bottom: 12%;
+    right: 2%;
+    animation-direction: alternate-reverse;
+}
+
+/* ---------- hero ---------- */
+.hero {
+    overflow: hidden;
+    background: linear-gradient(#2B7FD9, #449ae8, #8ccbf5, #e8f4fb);
+}
+
+.hero-text {
+    position: relative;
+    z-index: 2;
+    padding-top: 17vh;
+    text-align: center;
+    color: white;
+    pointer-events: none;
+}
+
+.pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 500;
+    animation: float 4s ease-in-out infinite alternate;
+}
+
+.pill::before,
+.pill::after {
+    content: "✦";
+    display: inline-block;
+    color: #FFE3EE;
+    animation: twinkle 1.8s ease-in-out infinite alternate;
+}
+
+.pill::before {
+    margin-right: 10px;
+}
+
+.pill::after {
+    margin-left: 10px;
+    animation-delay: -.9s;
+}
+
+@keyframes float {
+    to {
+        translate: 0 -6px;
+    }
+}
+
+@keyframes twinkle {
+    from {
+        opacity: .4;
+        scale: .7;
+    }
+
+    to {
+        opacity: 1;
+        scale: 1.2;
+    }
+}
+
+h1 {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(52px, 8vw, 104px);
+    text-shadow: 0 0 40px rgba(255, 255, 255, .35);
+}
+
+/* ---------- clouds ---------- */
+.cloud {
+    position: absolute;
+    z-index: 1;
+    pointer-events: none;
+    animation: drift 10s ease-in-out infinite alternate;
+}
+
+.c1 {
+    width: 30%;
+    top: 12%;
+    left: -5%;
+}
+
+.c2 {
+    width: 25%;
+    top: 8%;
+    right: 0;
+    animation-duration: 13s;
+    animation-direction: alternate-reverse;
+}
+
+.c3 {
+    width: 20%;
+    top: 36%;
+    right: 12%;
+    animation-duration: 8s;
+}
+
+@keyframes drift {
+    from {
+        translate: -80px;
+    }
+
+    to {
+        translate: 80px;
+    }
+}
+
+/* ---------- hills ---------- */
+.hill {
+    position: absolute;
+    bottom: 0;
+    z-index: 3;
+    width: 72%;
+    height: 45vh;
+    object-fit: cover;
+    object-position: top;
+    pointer-events: none;
+}
+
+.left {
+    left: 0;
+}
+
+.right {
+    right: 0;
+    -webkit-mask-image: linear-gradient(to right, transparent, black 25%);
+    mask-image: linear-gradient(to right, transparent, black 25%);
+}
+
+/* ---------- avatar ---------- */
+.avatar {
+    position: absolute;
+    z-index: 4;
+    bottom: 5vh;
+    left: 50%;
+    translate: -50% 0;
+    height: 48vh;
+    image-rendering: pixelated;
+    pointer-events: none;
+}
+
+.avatar img {
+    display: block;
+    height: 100%;
+}
+
+.avatar .idle {
+    animation: idle 5s step-end infinite;
+}
+
+.avatar .wave {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    animation: wave 5s step-end infinite;
+}
+
+@keyframes idle {
+    0% {
+        opacity: 1;
+    }
+
+    65% {
+        opacity: 0;
+    }
+
+    90% {
+        opacity: 1;
+    }
+}
+
+@keyframes wave {
+    0% {
+        opacity: 0;
+    }
+
+    65% {
+        opacity: 1;
+    }
+
+    90% {
+        opacity: 0;
+    }
+}
+
+.hint {
+    position: absolute;
+    bottom: 10px;
+    left: 0;
+    width: 100%;
+    z-index: 6;
+    text-align: center;
+    color: white;
+    font-size: 14px;
+    letter-spacing: .5px;
+    text-shadow: 0 1px 6px rgba(22, 50, 79, .8);
+    animation: float 1.2s ease-in-out infinite alternate;
+}
+
+/* ---------- bubbles ---------- */
+.sky {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.bubble {
+    position: absolute;
+    top: 100%;
+    z-index: 1;
+    cursor: pointer;
+    animation: rise linear infinite;
+    transition: scale .2s, opacity .2s;
+    pointer-events: auto;
+}
+
+.bubble.popped {
+    scale: 1.6;
+    opacity: 0;
+    pointer-events: none;
+}
+
+@keyframes rise {
+    0% {
+        transform: translate(0, 0);
+    }
+
+    50% {
+        transform: translate(30px, -65vh);
+    }
+
+    100% {
+        transform: translate(-20px, -135vh);
+    }
+}
+
+/* ---------- butterflies ---------- */
+.butterfly {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 5;
+    aspect-ratio: 5 / 4;
+    perspective: 300px;
+    pointer-events: none;
+}
+
+.tilt {
+    position: relative;
+    height: 100%;
+    transform: rotateX(45deg);
+    transform-style: preserve-3d;
+}
+
+.wing {
+    position: absolute;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    animation: flutter .25s ease-in-out infinite alternate;
+}
+
+.wing.l {
+    right: 50%;
+    transform-origin: right;
+    --dir: 1;
+}
+
+.wing.r {
+    left: 50%;
+    transform-origin: left;
+    --dir: -1;
+}
+
+.body {
+    position: absolute;
+    left: calc(50% - 1.5px);
+    top: 30%;
+    width: 3px;
+    height: 45%;
+    border-radius: 4px;
+    background: #2a2350;
+}
+
+@keyframes flutter {
+    from {
+        transform: rotateY(calc(var(--dir) * -10deg));
+    }
+
+    to {
+        transform: rotateY(calc(var(--dir) * 75deg));
+    }
+}
+
+/* ---------- sparkle trail ---------- */
+.sparkle {
+    position: absolute;
+    z-index: 4;
+    color: white;
+    text-shadow: 0 0 4px white, 0 0 8px #FF9EC0, 0 0 14px #dffe15;
+    animation: sparkle .7s ease-out forwards;
+}
+
+@keyframes sparkle {
+    to {
+        opacity: 0;
+        scale: .2;
+        translate: 0 18px;
+        rotate: 90deg;
+    }
+}
+
+/* ---------- things I grow ---------- */
+.stop3 {
+    min-height: 100vh;
+    padding: 90px 5% 40px;
+    color: #16324F;
+    background: linear-gradient(#bfe0f8, #EAF4FB);
+}
+
+.stop3-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    max-width: 980px;
+    margin: 0 auto 64px;
+}
+
+h2 {
+    font: 400 clamp(36px, 3.6vw, 52px) 'Instrument Serif', serif;
+}
+
+.stop3-head p {
+    max-width: 26em;
+    font-size: 14px;
+    font-weight: 450;
+    line-height: 1.5;
+    color: #4A6581;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 24px;
+    max-width: 980px;
+    margin: 0 auto;
+}
+
+.card {
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 22px;
+    background: linear-gradient(white, var(--tint, #d3e9fb));
+    border: 1px solid white;
+    box-shadow: 0 10px 30px rgba(22, 50, 79, .08);
+    opacity: 0;
+    translate: 0 40px;
+    transition: opacity .8s, translate .8s, transform .25s;
+}
+
+.card:nth-child(2) {
+    --tint: #ffdbe7;
+}
+
+.card.show {
+    opacity: 1;
+    translate: 0 0;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    color: #4A6581;
+}
+
+.icon {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: #d3e9fb;
+    color: #2F80D0;
+}
+
+.icon.pink {
+    background: #ffdbe7;
+    color: #d6537f;
+}
+
+.icon svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+}
+
+.card h3 {
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+
+.card p {
+    font-size: 13px;
+    line-height: 1.8;
+    color: #4A6581;
+}
+
+nav .links a.hire {
+    background: #16324F;
+    color: white;
+}
+
+nav .links a.hire:hover {
+    background: #2F80D0;
+}
+
+.open {
+    position: absolute;
+    width: 130px;
+    z-index: 4;
+    left: calc(50% + 10vh);
+    bottom: 33vh;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 10px;
+    background: white;
+    color: #16324F;
+    font: 500 12px 'Pixelify Sans', monospace;
+    line-height: 1.5;
+    box-shadow: 0 -4px #16324F, 0 4px #16324F, -4px 0 #16324F, 4px 0 #16324F;
+    animation: float 1s steps(2) infinite alternate;
+}
+
+.open::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: calc(100% + 4px);
+    width: 8px;
+    height: 4px;
+    background: #16324F;
+    box-shadow: -4px 4px #16324F;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    background: #2ee66b;
+    animation: pulse 1.5s steps(4) infinite;
+}
+
+/* phones: nav */
+@media (max-width: 600px) {
+    :root {
+        --pill-w: 320px;
+    }
+
+    nav.scrolled {
+        padding: 0 6px 0 14px;
+    }
+
+    nav.scrolled .links {
+        flex: 1 1 0;
+        margin-left: 24px;
+    }
+
+    nav .links a {
+        padding: 0 6px;
+        font-size: 12px;
+    }
+
+    nav .logo {
+        font-size: 20px;
+    }
+}
+
+nav .links a {
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+nav .links a.hire::before {
+    content: "";
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 8px;
+    border-radius: 50%;
+    background: #FF9EC0;
+    animation: blinkdot 1s step-end infinite;
+}
+
+@keyframes blinkdot {
+    50% {
+        opacity: .2;
+    }
+}
+
+.sky.calm .bubble,
+.sky.calm .butterfly~.butterfly {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.butterfly {
+    transition: opacity .6s;
+}
+
+/* sitting avatar on round hill */
+.hill.round {
+    left: 10%;
+    width: 80%;
+    bottom: -22vh;
+    height: auto;
+}
+
+.avatar {
+    bottom: 17vh;
+    height: 42vh;
+}
+
+.avatar img {
+    animation: sit 4s step-end infinite;
+}
+
+.avatar .w1,
+.avatar .w2 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+}
+
+.avatar .w1 {
+    animation-name: wave1;
+}
+
+.avatar .w2 {
+    animation-name: wave2;
+}
+
+@keyframes sit {
+    0% {
+        opacity: 1;
+    }
+
+    60% {
+        opacity: 0;
+    }
+}
+
+@keyframes wave1 {
+
+    0%,
+    70%,
+    90% {
+        opacity: 0;
+    }
+
+    60%,
+    80% {
+        opacity: 1;
+    }
+}
+
+@keyframes wave2 {
+
+    0%,
+    80% {
+        opacity: 0;
+    }
+
+    70%,
+    90% {
+        opacity: 1;
+    }
+}
+
+/* plain text instead of pill */
+.pill {
+    background: none;
+    border: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+/* tall screens: keep the meadow visible */
+@media (max-aspect-ratio: 3/2) {
+    .hill.round {
+        width: 150vh;
+        left: 50%;
+        height: 45vh;
+        bottom: 0;
+        translate: -50% 0;
+        object-position: bottom;
+    }
+
+    .avatar {
+        bottom: 25vh;
+    }
+}

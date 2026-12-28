@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Posters | Adhithya</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background: #EAF4FB;
+            color: #16324F;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: auto;
+            padding: 120px 5% 60px;
+        }
+
+        h1 {
+            font-style: normal;
+            font-size: clamp(52px, 9vw, 100px);
+            line-height: 1;
+            margin: 24px 0 40px;
+            text-shadow: none;
+        }
+
+        .back {
+            color: #4A6581;
+            text-decoration: none;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px 32px;
+        }
+
+        figure button {
+            position: relative;
+            display: grid;
+            place-items: center;
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            border: 0;
+            border-radius: 40px;
+            background: linear-gradient(160deg, #cfe4f5, #fbeee6);
+            cursor: zoom-in;
+            box-shadow: 0 14px 34px rgba(47, 128, 208, .18);
+            transition: translate .3s, box-shadow .3s;
+        }
+
+        figure button>img {
+            width: 68%;
+            height: 76%;
+            object-fit: contain;
+            filter: drop-shadow(0 14px 18px rgba(22, 50, 79, .28));
+        }
+
+        figure button:hover,
+        figure button:focus-visible {
+            translate: 0 -10px;
+            box-shadow: 0 26px 44px rgba(47, 128, 208, .28);
+        }
+
+        .expand {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            display: grid;
+            place-items: center;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: white;
+            color: #16324F;
+            opacity: 0;
+            transition: opacity .3s;
+        }
+
+        figure button:hover .expand,
+        figure button:focus-visible .expand {
+            opacity: 1;
+        }
+
+        figcaption {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 8px 0;
+            font: 28px 'Instrument Serif', serif;
+        }
+
+        figcaption small {
+            font: 14px 'Instrument Sans', sans-serif;
+            color: #4A6581;
+        }
+
+        @media (hover: none) {
+            .expand {
+                opacity: 1;
+            }
+        }
+
+        /* big view */
+        dialog {
+            margin: auto;
+            border: 0;
+            background: none;
+            cursor: zoom-out;
+        }
+
+        dialog img {
+            display: block;
+            max-width: 90vw;
+            max-height: 90vh;
+        }
+
+        dialog::backdrop {
+            background: rgba(10, 30, 50, .85);
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="scrolled dark">
+        <a href="index.html" class="logo">Adhithya<span>.</span></a>
+        <div class="links">
+            <a href="index.html#about">About</a>
+            <a href="index.html#selected">Work</a>
+            <a href="index.html#contact">Contact</a>
+            <a href="hire.html" class="hire">Hire me</a>
+        </div>
+    </nav>
+    <div class="sky calm"></div>
+
+    <main>
+        <a class="back" href="index.html#selected">← back to the meadow</a>
+        <h1>Posters</h1>
+
+        <div class="gallery">
+            <figure>
+                <button aria-label="Enlarge Blossom poster"><img src="images/blossom.png" alt="Blossom poster"><span
+                        class="expand"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5M4 4l6 6M20 4l-6 6M20 20l-6-6M4 20l6-6" />
+                        </svg></span></button>
+                <figcaption>Blossom <small>2026</small></figcaption>
+            </figure>
+            <figure>
+                <button aria-label="Enlarge Porsche 911 GT3 RS poster"><img src="images/porsche.png"
+                        alt="Porsche 911 GT3 RS poster"><span class="expand"><svg width="20" height="20"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5M4 4l6 6M20 4l-6 6M20 20l-6-6M4 20l6-6" />
+                        </svg></span></button>
+                <figcaption>Porsche 911 GT3 RS <small>2026</small></figcaption>
+            </figure>
+            <figure>
+                <button aria-label="Enlarge Matcha poster"><img src="images/matcha.png" alt="Matcha poster"><span
+                        class="expand"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5M4 4l6 6M20 4l-6 6M20 20l-6-6M4 20l6-6" />
+                        </svg></span></button>
+                <figcaption>Matcha <small>2026</small></figcaption>
+            </figure>
+            <figure>
+                <button aria-label="Enlarge Aurora poster"><img src="images/aurora.png" alt="Aurora poster"><span
+                        class="expand"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5M4 4l6 6M20 4l-6 6M20 20l-6-6M4 20l6-6" />
+                        </svg></span></button>
+                <figcaption>Aurora <small>2026</small></figcaption>
+            </figure>
+            <figure>
+                <button aria-label="Enlarge Lily poster"><img src="images/lily.png" alt="Lily poster"><span
+                        class="expand"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5M4 4l6 6M20 4l-6 6M20 20l-6-6M4 20l6-6" />
+                        </svg></span></button>
+                <figcaption>Lily (Faith)<small>2026</small></figcaption>
+            </figure>
+            <figure>
+                <button aria-label="Enlarge Good Things poster">
+                    <img src="images/goodthings.png" alt="Good things take time poster">
+                </button>
+                <figcaption>Good Things <small>2026</small></figcaption>
+            </figure>
+        </div>
+    </main>
+
+    <dialog><img src="images/blossom.png" alt=""></dialog>
+
+    <script src="script.js"></script>
+    <script>
+        const big = document.querySelector('dialog');
+        const bigImg = big.querySelector('img');
+
+        document.querySelectorAll('.gallery button').forEach((button) => {
+            button.addEventListener('click', () => {
+                const img = button.querySelector('img');
+                bigImg.src = img.src;
+                bigImg.alt = img.alt;
+                big.showModal();
+            });
+        });
+
+        // click anywhere (or press Esc) to close
+        big.addEventListener('click', () => big.close());
+    </script>
+</body>
+
+</html>

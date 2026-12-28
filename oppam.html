@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>oppam | Adhithya</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background: #EAF4FB;
+            color: #16324F;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: auto;
+            padding: 120px 5% 40px;
+        }
+
+        h1 {
+            font-style: normal;
+            font-size: clamp(64px, 12vw, 140px);
+            line-height: 1;
+            margin: 24px 0 16px;
+            text-shadow: none;
+        }
+
+        h2 {
+            margin: 80px 0 20px;
+        }
+
+        h3 {
+            margin-bottom: 8px;
+        }
+
+        p {
+            line-height: 1.7;
+            color: #4A6581;
+        }
+
+        .back {
+            color: #4A6581;
+            text-decoration: none;
+        }
+
+        .intro {
+            max-width: 34em;
+            font-size: 20px;
+        }
+
+        /* big picture */
+        .cover {
+            margin-top: 40px;
+            padding: 40px 20px;
+            border: 10px solid white;
+            border-radius: 24px;
+            background: url(images/work-bg.png) center / cover;
+            text-align: center;
+        }
+
+        .cover img {
+            height: 420px;
+            max-width: 100%;
+            object-fit: contain;
+        }
+
+        /* info row */
+        .info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 24px;
+            margin-top: 40px;
+            padding: 28px 0;
+            border-block: 1px solid #c9deef;
+        }
+
+        .info dt {
+            font-size: 14px;
+            color: #4A6581;
+            margin-bottom: 4px;
+        }
+
+        .info dd {
+            font-weight: 600;
+        }
+
+        /* problem + fix */
+        .two,
+        .three,
+        .screens {
+            display: grid;
+            gap: 24px;
+        }
+
+        .two {
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            margin-top: 60px;
+        }
+
+        .three {
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        }
+
+        .box {
+            padding: 28px;
+            border-radius: 28px;
+            background: white;
+        }
+
+        .box h2 {
+            margin: 0 0 12px;
+        }
+
+        .box.blue {
+            background: #2F80D0;
+            color: white;
+        }
+
+        .box.blue p {
+            color: white;
+        }
+
+        /* screens */
+        .screens {
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        }
+
+        .screens img {
+            width: 100%;
+            border-radius: 24px;
+            border: 6px solid white;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 60px;
+            padding: 14px 28px;
+            border-radius: 999px;
+            background: #16324F;
+            color: white;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="scrolled dark">
+        <a href="index.html" class="logo">Adhithya<span>.</span></a>
+        <div class="links">
+            <a href="index.html#about">About</a>
+            <a href="index.html#selected">Work</a>
+            <a href="index.html#contact">Contact</a>
+            <a href="hire.html" class="hire">Hire me</a>
+        </div>
+    </nav>
+    <div class="sky calm"></div>
+
+    <main>
+        <a class="back" href="index.html#selected">← back to the meadow</a>
+        <h1>oppam</h1>
+        <p class="intro">A flood / disaster preparedness app designed for Kerala</p>
+
+        <div class="cover">
+            <img src="images/oppam-phone.png" alt="oppam splash screen on a phone">
+        </div>
+
+        <dl class="info">
+            <div>
+                <dt>Role</dt>
+                <dd> Research, Design and Prototype</dd>
+            </div>
+            <div>
+                <dt>Platform</dt>
+                <dd> Android / iOS</dd>
+            </div>
+            <div>
+                <dt>Timeline</dt>
+                <dd>30+ Days</dd>
+            </div>
+            <div>
+                <dt>Year</dt>
+                <dd>2026</dd>
+            </div>
+            <div>
+                <dt>Tools</dt>
+                <dd>Figma, Claude, Google forms</dd>
+            </div>
+        </dl>
+
+        <section class="two">
+            <div class="box">
+                <h2>The problem</h2>
+                <p>Kerala faces recurring floods and landslides (2018, 2019, Wayanad 2024). In these moments, people
+                    can't tell which shelters are open, where food or medicine is available, or whether loved ones are
+                    safe. Information is stuck in scattered WhatsApp groups, and helplines get overloaded.</p>
+            </div>
+            <div class="box blue">
+                <h2>My fix</h2>
+                <p>One app that brings shelters, volunteers and families together, with big buttons, high contrast and
+                    plain language for stressful moments.</p>
+            </div>
+        </section>
+
+        <h2>Key features</h2>
+        <section class="three">
+            <div class="box">
+                <h3>Mark yourself safe</h3>
+                <p>Mark yourself safe and let your emergency contacts know that you are safe wherever you are even with
+                    low internet connection.</p>
+            </div>
+            <div class="box">
+                <h3>Shelters nearby with directions</h3>
+                <p>Users can see shelters nearby with directons as well as whether it is Open, Crowded or Full.</p>
+            </div>
+            <div class="box">
+                <h3>Post requests</h3>
+                <p>Citizens in distress could post their problems and needs so that nearby Volunteers could provide
+                    help.</p>
+            </div>
+            <div class="box">
+                <h3>Volunteer help</h3>
+                <p>Logged in Volunteers will be able to see requests posted nearby by Citizens and can provide help.</p>
+            </div>
+        </section>
+
+        <h2>Screens</h2>
+        <section class="screens">
+            <img src="images/oppam-1.png" alt="Citizen's home">
+            <img src="images/oppam-2.png" alt="Shelters nearby direction">
+            <img src="images/oppam-3.png" alt="Volunteer home">
+        </section>
+
+        <h2>What I learned</h2>
+        <p>Designing for an emergency taught me that clarity beats decoration. People are stressed, often on weak
+            networks, and have seconds to decide, so every screen had to be calm, simple and obvious.</p>
+
+        <a class="btn"
+            href="https://www.figma.com/design/tMnhk2sdgVNjIV5UTAjGDa/oppam?node-id=227-1569&t=ZL0Cb1WEhM1a1Xb4-1"
+            target="_blank">View full case study in Figma ↗</a>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
